@@ -64,6 +64,10 @@ dialog textarea{min-height:84px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .hint{font-size:.82rem;color:var(--muted);font-weight:400}
 .saved{font-size:.8rem;color:var(--muted);margin-left:8px;font-weight:400}
+.gi{padding:8px 0;border-bottom:1px solid var(--line)}
+.gi a{color:var(--teal);font-weight:600;text-decoration:none}
+.gi span{display:block;font-size:.82rem;color:var(--muted)}
+.src a{color:var(--teal)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 <link rel="manifest" href="manifest.json">
@@ -73,7 +77,7 @@ dialog textarea{min-height:84px}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="bar"><h1>SEH quick reference</h1><button class="btn" id="add" type="button">+ New case</button></div>
+  <div class="bar"><h1>SEH quick reference</h1><button class="btn ghost" id="gl" type="button">Guidelines</button><button class="btn" id="add" type="button">+ New case</button></div>
   <input id="q" class="search" type="search" placeholder="Search a symptom, test or drug class" aria-label="Search" autocomplete="off">
   <div class="chips" id="chips"></div>
 </div></header>
@@ -97,6 +101,7 @@ dialog textarea{min-height:84px}
 <label>Check against</label><input id="f_src" placeholder="Guideline or protocol name">
 <p class="hint" id="f_msg"></p>
 <div class="row"><button class="btn" id="f_save" type="button">Save</button><button class="btn ghost" id="f_cancel" type="button">Cancel</button><button class="btn warn" id="f_del" type="button">Delete</button></div></dialog>
+<dialog id="gd"><h2 style="margin:0;font-size:1.1rem">Dutch guidelines</h2><p class="hint">Index taken from the NVSHA guideline page. Links open the front page of each guideline, so check the year and whether a newer version exists.</p><input id="g_q" type="search" placeholder="Filter, e.g. astma, sepsis, kinderen" autocomplete="off"><div id="g_list"></div><div class="row"><button class="btn ghost" id="g_close" type="button">Close</button></div></dialog>
 <dialog id="bd"><h2 style="margin:0;font-size:1.1rem">Backup and restore</h2>
 <p class="hint">Copy this text and keep it somewhere safe, such as a message to yourself. To restore or move to another device, paste a backup here and press Restore. Restoring replaces the matching items on this device.</p>
 <textarea id="b_txt" style="min-height:160px"></textarea>
@@ -111,42 +116,42 @@ var CASES=[
  work:["ECG within 10 minutes, repeat if pain persists or changes","hs-troponin with serial sampling per your local 0/1h or 0/2h pathway","HEART score for undifferentiated pain","Wells or YEARS plus D-dimer if PE is plausible","BP in both arms, bedside echo (effusion, RV, aortic root), chest X-ray"],
  mgmt:["Monitor, IV access, early analgesia per protocol","STEMI or ongoing high-risk ischaemia: cardiology and PCI pathway per local protocol","Oxygen only if SpO2 is low","If dissection is suspected, avoid anticoagulation until excluded and call cardiothoracic or vascular early"],
  disp:["Low HEART score with negative serial hs-troponin: discharge with clear return advice","Intermediate or high risk, or dynamic ECG: admit, cardiology"],
- src:"ESC chest pain and NSTE-ACS guidance, local chest pain protocol"},
+ src:"ESC chest pain and NSTE-ACS guidance, local chest pain protocol",links:["hypertensief_spoedgeval","primaire_spontane_pneumothorax"]},
 {id:"syncope",t:"Syncope",nl:"Collaps / syncope",cat:"Cardio",
  one:"Separate benign reflex syncope from arrhythmic or structural causes.",
  flags:["Exertional syncope, or syncope while supine","Little or no prodrome, palpitations first, family history of sudden death","Abnormal ECG: high-grade AV block, Brugada, long QT, pre-excitation, ischaemia, bifascicular block","Known structural heart disease or heart failure, severe aortic stenosis","Mimics: GI bleed or severe anaemia, PE, SAH, ruptured AAA, ectopic pregnancy"],
  work:["Detailed history and witness account, medication list","ECG, glucose, Hb, pregnancy test where relevant","Lying and standing BP at 1 and 3 minutes","Troponin if cardiac cause suspected, bedside echo if murmur or HF","Risk tool such as the Canadian Syncope Risk Score alongside clinical judgement"],
  mgmt:["Treat the cause: fluids and medication review for orthostatic, rhythm monitoring for suspected arrhythmia","Avoid broad testing when the history is clearly reflex or orthostatic"],
  disp:["High risk or unexplained with red flags: admit with telemetry, cardiology","Low-risk reflex or orthostatic: discharge with advice","Driving: check current CBR rules (Regeling eisen geschiktheid) before advising"],
- src:"ESC syncope guideline, NVVC, local syncope pathway"},
+ src:"ESC syncope guideline, NVVC, local syncope pathway",links:["N:1/2/122_clinical-policy-syncope-acep"]},
 {id:"abdo",t:"Abdominal pain",nl:"Acute buikpijn",cat:"Abdomen",
  one:"Always consider AAA, ischaemia, ectopic pregnancy, torsion.",
  flags:["Peritonitis, rigid abdomen, haemodynamic instability","Ruptured or leaking AAA: age over 50, back or flank pain, hypotension","Mesenteric ischaemia: pain out of proportion, atrial fibrillation","Ectopic pregnancy: pregnancy test in every woman of childbearing age","Testicular torsion in any male with lower abdominal pain","Mimics: inferior MI, DKA, pneumonia, sepsis"],
  work:["Vitals, full abdominal exam, hernial orifices and genitalia","Urine dip, pregnancy test, CRP, leukocytes, lipase, liver tests, creatinine, lactate","POCUS: aorta, free fluid, gallbladder, hydronephrosis","Imaging by suspicion: CT abdomen for adults, ultrasound first in children and young women","Remember atypical presentation in elderly and immunosuppressed patients"],
  mgmt:["Analgesia early, it does not mask the diagnosis","Fluids, antiemetics, nil by mouth if surgery is possible","Early surgical or gynaecology consult","Antibiotics per local protocol and SWAB if sepsis or perforation"],
  disp:["Discharge only with a clear diagnosis or reliable review plus safety-netting","Low threshold to admit elderly, anticoagulated and immunosuppressed patients"],
- src:"Local abdominal pain protocol, NVvH guidance, SWAB"},
+ src:"Local abdominal pain protocol, NVvH guidance, SWAB",links:["acute_buikpijn_bij_volwassenen","acute_appendicitis","N:2/8/286_strengileus.pdf","N:1/6/161_echo-leidraad-aaa"]},
 {id:"head",t:"Head trauma",nl:"Licht traumatisch hoofd-/hersenletsel",cat:"Trauma",
  one:"Who needs a CT, who is on anticoagulants, and who is deteriorating.",
  flags:["GCS below 15 at 2 hours, falling GCS, focal deficit, seizure","Suspected open or depressed skull fracture, signs of skull base fracture","Repeated vomiting","Anticoagulants or antiplatelets, coagulopathy","Age 65 or over, dangerous mechanism, intoxication limiting assessment","Children: suspected non-accidental injury"],
- work:["ABCDE, GCS, pupils, glucose, look for other injuries","Cervical spine: apply Canadian C-spine rule or NEXUS","CT head by the Canadian CT Head Rule or the Dutch guideline; it does not cover anticoagulated patients, so use your local protocol","Children: PECARN or local paediatric rule"],
- mgmt:["Treat other injuries first, protect the c-spine when indicated","CT bleed: neurosurgery contact and reversal of anticoagulation per protocol","Analgesia, avoid sedatives that cloud neuro assessment"],
- disp:["Normal CT and normal neurology: discharge with head injury advice and a responsible adult","Anticoagulated patients: follow local observation or repeat CT policy","Any bleed, persistent symptoms or no safe home: admit"],
- src:"Richtlijn Licht traumatisch hoofd-/hersenletsel, local protocol"},
+ work:["ABCDE, GCS, pupils, glucose, look for other injuries","Cervical spine: apply Canadian C-spine rule or NEXUS","CT head: follow the flowchart in the Dutch LTH guideline (2025) for adults or children; minimal or trivial trauma has no CT indication, and anticoagulant or antiplatelet use is part of the CT criteria there","Children: PECARN or local paediatric rule"],
+ mgmt:["Treat other injuries first, protect the c-spine when indicated","CT bleed: neurosurgery contact; reversal of anticoagulation follows the Dutch antithrombotic guideline and local protocol","Analgesia, avoid sedatives that cloud neuro assessment"],
+ disp:["Normal CT and normal neurology: discharge with head injury advice and a responsible adult","Anticoagulated patients: follow local observation or repeat CT policy","Admit if any one applies: traumatic intracranial abnormality on CT; EMV below 15 two hours after injury (not explained by intoxication or comorbidity); focal neurological deficit; CT indicated but not yet done","Weigh admission individually for intoxication, nobody at home to observe, or relevant comorbidity","Observation covers respiratory rate, SpO2, heart rate, BP and temperature plus neuro checks; stop neuro observation once neurology is normal and CT is negative or not indicated; restart and rescan if the patient deteriorates"],
+ src:"Richtlijn Licht traumatisch hoofdhersenletsel (NVN, 2025), local observation protocol",links:["licht_traumatisch_hoofd_hersenletsel_lth","initi_le_radiodiagnostiek_bij_traumapati_nten"]},
 {id:"sepsis",t:"Sepsis",nl:"Sepsis",cat:"Infection",
  one:"Recognise early, cultures, antibiotics, find and control the source.",
  flags:["Hypotension, altered mental state, RR 22 or higher","Raised lactate, mottled skin, low urine output","Immunosuppression, neutropenia, asplenia","Source needing urgent control: necrotising infection, obstructed infected urinary tract, abscess, cholangitis, meningitis","Cold, clammy and shocked with a warm start is still sepsis"],
- work:["Screen with NEWS2 or your local tool, qSOFA alone is not sensitive enough","Lactate, blood cultures before antibiotics (do not delay antibiotics for them)","CRP, leukocytes, creatinine, liver tests, coagulation, blood gas","Urine, chest X-ray, and targeted imaging for the suspected source"],
- mgmt:["Antibiotics within 1 hour if shock or sepsis is likely, within 3 hours if possible sepsis without shock (Surviving Sepsis 2021)","Choice of antibiotic per SWAB and local protocol, adjust for allergy and resistance risk","Crystalloid bolus for hypotension or high lactate, reassess often; noradrenaline first-line vasopressor if fluids fail","Source control as soon as practical"],
+ work:["Screen with NEWS2 or your local tool, qSOFA alone is not sensitive enough","Lactate, blood cultures before antibiotics (do not delay antibiotics for them)","CRP, leukocytes, creatinine, liver tests, coagulation, blood gas","Urine, chest X-ray, and targeted imaging for the suspected source","Take at least two blood cultures (one percutaneous) and culture other suspected foci; recheck lactate, glucose and urine output on arrival, after interventions, when symptoms change and at transfer"],
+ mgmt:["Antibiotics within 1 hour if shock or sepsis is likely, within 3 hours if possible sepsis without shock (Surviving Sepsis 2021)","Choice of antibiotic per SWAB and local protocol, adjust for allergy and resistance risk","Crystalloid bolus for hypotension or high lactate, reassess often; noradrenaline first-line vasopressor if fluids fail","Source control as soon as practical","Dutch 2012 protocol: aim for systolic BP above 90 or MAP above 65, cap SEH crystalloid at 2000 ml or 30 ml/kg lean body weight, and watch SpO2 and clinical signs while giving fluid"],
  disp:["Admit. Persistent hypotension or lactate 4 or higher: intensive care consult","Low-risk suspected infection with normal vitals and lactate: individual decision with clear return advice"],
- src:"Surviving Sepsis Campaign 2021, SWAB, local sepsis protocol"},
+ src:"Dutch sepsis guideline (Richtlijnendatabase, 2022). The NVSHA PDF dates from 2012, uses SIRS criteria and is past its validity period. Also Surviving Sepsis 2021, SWAB, local protocol",links:["sepsis","N:1/2/123_richtlijn-sepsis","sepsis_bij_kinderen"]},
 {id:"dyspnea",t:"Dyspnoea",nl:"Dyspnoe",cat:"Resp",
  one:"Airway first, then find the one cause that kills fastest.",
  flags:["Silent chest, exhaustion, falling GCS, SpO2 low despite oxygen","Stridor or angio-oedema, anaphylaxis","Tension pneumothorax","Pulmonary embolism, ACS, cardiogenic pulmonary oedema","Tamponade, severe sepsis, DKA (deep Kussmaul breathing)"],
  work:["ABCDE, SpO2, RR, work of breathing, ECG","POCUS: B-lines, effusion, pneumothorax sliding, RV size, IVC","Blood gas, glucose and ketones, troponin, NT-proBNP, D-dimer when PE is plausible","Chest X-ray, CT angiography if PE or dissection suspected"],
  mgmt:["Sit up, titrate oxygen to a target of 94 to 98 percent; 88 to 92 percent if hypercapnic COPD risk","Cause-directed: bronchodilators and steroids for asthma or COPD, nitrates and NIV for pulmonary oedema, decompression for tension pneumothorax","NIV for hypercapnic COPD exacerbation, with early ICU talk if it fails","Doses and regimens per local protocol and Kompas"],
  disp:["Admit if hypoxic, tiring, needing NIV, or an unclear cause","Asthma: discharge only after a sustained good response to treatment, with a clear plan"],
- src:"NHG asthma and COPD guidance, local dyspnoea and NIV protocols"}
+ src:"NVALT asthma attack (2024) and pneumothorax (2022) guidelines, NHG, local dyspnoea and NIV protocols",links:["longaanval_astma_2024","primaire_spontane_pneumothorax","luchtwegmanagement_bij_de_vitaal_bedreigde_pati_nt_buiten_de_operatiekamer"]}
 ];
 var CATS=["All","Cardio","Resp","Abdomen","Trauma","Infection"];
 var state={cat:"All",q:""};
@@ -183,7 +188,7 @@ function put(s){return save("seh:data",JSON.stringify(s))}
 function all(){var s=store(),cs=s.cases||{},del=s.deleted||[];
  var base=CASES.filter(function(c){return del.indexOf(c.id)<0}).map(function(c){return cs[c.id]||c});
  var extra=Object.keys(cs).filter(function(id){return !CASES.some(function(c){return c.id===id})}).map(function(id){return cs[id]});
- return base.concat(extra).map(function(c){return {id:c.id,t:c.t||"Untitled",nl:c.nl||"",cat:c.cat||"Other",one:c.one||"",src:c.src||"",flags:c.flags||[],work:c.work||[],mgmt:c.mgmt||[],disp:c.disp||[]}})}
+ return base.concat(extra).map(function(c){return {id:c.id,t:c.t||"Untitled",nl:c.nl||"",cat:c.cat||"Other",one:c.one||"",src:c.src||"",flags:c.flags||[],work:c.work||[],mgmt:c.mgmt||[],disp:c.disp||[],links:c.links||[]}})}
 function sec(h,a,cls){return a.length?'<div class="sec '+(cls||"")+'"><h3>'+h+'</h3><ul>'+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>":""}
 function render(){
  var A=all(),cl=["All"];A.forEach(function(c){if(cl.indexOf(c.cat)<0)cl.push(c.cat)});
@@ -196,7 +201,7 @@ function render(){
  $("list").innerHTML=hits.length?hits.map(function(c){
   return '<details class="case"'+(q?" open":"")+'><summary><div class="top"><span class="title">'+esc(c.t)+'</span><span class="nl">'+esc(c.nl)+'</span></div>'+(c.one?'<p class="one">'+esc(c.one)+'</p>':"")+'</summary><div class="body">'
   +sec("Can’t miss",c.flags,"flags")+sec("Work-up",c.work)+sec("Management",c.mgmt)+sec("Disposition",c.disp)
-  +(c.src?'<p class="src">Check against: '+esc(c.src)+'</p>':"")
+  +(c.src?'<p class="src">Check against: '+esc(c.src)+'</p>':"")+glinks(c.links)
   +'<div class="sec"><h3>My notes<span class="saved"></span></h3><textarea data-id="'+esc(c.id)+'" placeholder="Your own pearls, local quirks, who to call">'+esc(load("seh:"+c.id))+'</textarea></div>'
   +'<div class="row"><button class="btn ghost" type="button" data-edit="'+esc(c.id)+'">Edit this case</button></div></div></details>'}).join("")
  :'<p class="empty">No case matches.'+(q?' <button class="btn" type="button" data-newq="1">Add “'+esc(state.q.trim())+'” as a new case</button>':"")+'</p>';
@@ -219,7 +224,7 @@ $("f_cancel").onclick=function(){$("ed").close()};
 $("f_save").onclick=function(){
  var t=$("f_t").value.trim();if(!t){$("f_msg").textContent="Add a title first.";$("f_t").focus();return}
  var s=store();s.cases=s.cases||{};var id=cur||"u"+Date.now().toString(36);
- s.cases[id]={id:id,t:t,nl:$("f_nl").value.trim(),cat:$("f_cat").value.trim()||"Other",one:$("f_one").value.trim(),src:$("f_src").value.trim(),flags:lines($("f_flags").value),work:lines($("f_work").value),mgmt:lines($("f_mgmt").value),disp:lines($("f_disp").value)};
+ s.cases[id]={id:id,t:t,nl:$("f_nl").value.trim(),cat:$("f_cat").value.trim()||"Other",one:$("f_one").value.trim(),src:$("f_src").value.trim(),flags:lines($("f_flags").value),work:lines($("f_work").value),mgmt:lines($("f_mgmt").value),disp:lines($("f_disp").value),links:(function(){var o=all().filter(function(x){return x.id===cur})[0];return o?o.links:[]})()};
  if(!put(s)){$("f_msg").textContent="Could not save: this browser is blocking storage.";return}
  $("ed").close();render();
 };
@@ -249,6 +254,15 @@ $("b_res").onclick=function(){
   $("b_msg").textContent="Restored "+n+" items.";render.sig=null;render();
  }catch(e){$("b_msg").textContent="That text is not a valid backup."}
 };
+render();
+var NV='https://www.nvsha.nl/media/uploads/pdf/',RD='https://richtlijnendatabase.nl/richtlijn/';
+var GL='Serratus anterior plane block|NVSHA||N:1/1/114_nvsha-serratus-anterior-plane-block-protocol;Echogeleid nervus medianus block|NVSHA||N:1/1/115_protocol-echogeleid-nervus-medianus-block;Echogeleid nervus ulnaris block|NVSHA||N:1/1/116_protocol-echogeleid-nervus-ulnaris-block;Richtlijn Wondzorg|NVSHA||N:1/1/118_richtlijn-wondzorg;Veldnorm KiMi en HG voor ziekenhuizen|NVSHA||N:1/1/119_veldnorm-kimi-en-hg-voor-ziekenhuizen;Triage op de spoedeisende hulp|NVSHA||N:1/2/120_richtlijn-triage-op-de-spoedeisende-hulp;Taakherschikking VS en PA SEH|NVSHA||N:1/2/121_taakherschikking-vs-en-pa-seh;Clinical policy syncope (ACEP)|NVSHA||N:1/2/122_clinical-policy-syncope-acep;Sepsis bij volwassenen, prehospitaal en SEH|NVSHA|2012|N:1/2/123_richtlijn-sepsis;Richtlijn PSA|NVSHA||N:1/2/124_nvsha-richtlijn-psa;PSA volwassenen|NVSHA||N:1/2/125_richtlijn-psa-volwassenen;PSA kinderen (concept)|NVSHA||N:1/2/126_conceptrichtlijn-psa-kinderen;Intranasale medicatie|NVSHA||N:1/2/127_protocol-richtlijn-toediening-van-intranasale-medicatie;Echo protocol reanimatie|NVSHA||N:1/2/128_echo-protocol-reanimatie;Echogeleide onderarm blocks|NVSHA||N:1/2/129_nvsha-protocol-echogeleide-onderarm-blocks-1;Echogeleid FICB|NVSHA||N:1/3/130_protocol-echogeleid-ficb;Lymeziekte|NVSHA||N:1/3/131_richtlijn-lymeziekte;Echo leidraad eFAST|NVSHA||N:1/6/160_echo-leidraad-efast;Echo leidraad AAA|NVSHA||N:1/6/161_echo-leidraad-aaa;PENG blok|NVSHA||N:1/6/166_protocol-peng-blok;Leidraad SEH: organisatie, bezetting, inrichting|NVSHA||N:2/7/279_leidraad-seh-kaders-betreffende-de-organisatie-personele-bezetting-en-inrichting-van-seh-s-in-nederland.pdf;Erector spinae plane block|NVSHA|2026|N:2/8/285_echogeleid-erector-spinae-plane-block-protocol-nvsha-2026.pdf;Strengileus|NVSHA|2026|N:2/8/286_strengileus.pdf;Duurzame farmaceutisch specialistische zorg|NVSHA|2026|N:2/8/287_leidraad-duurzame-farmaceutisch-specialistische-zorg.pdf;Abdominale letsels na trauma|NVVH|2025|behandeling_van_abdominale_letsels_na_trauma;Achillespeesruptuur|NVvH|2023|achillespeesruptuur;Acute appendicitis|NVvH|2019|acute_appendicitis;Acute buikpijn bij volwassenen|NVvH|2013|acute_buikpijn_bij_volwassenen;Acute primaire schouderluxaties|NVvH|2023|acute_primaire_schouderluxaties;Acute spierblessures onderste ledematen bij sporters|VSG|2024|acute_spierblessures_onderste_ledematen_bij_sporters;Acute traumatische wervelletsels|NOV|2019|acute_traumatische_wervelletsels;Bijtverwondingen|NVvH|2020|bijtverwondingen;Flexorpeesletsels van de hand|NVPC|2017|flexorpeesletsel;Beleid rondom spoedoperaties|NVVH|2024|beleid_rondom_spoedoperaties;Blauwe plekken bij kinderen|NVK|2015|blauwe_plekken_bij_kinderen;Brief Resolved Unexplained Event (BRUE)|NVK|2021|brief_resolved_unexplained_event_brue;Acute scaphoidfracturen|NVPC|2024|diagnostiek_en_behandeling_van_acute_scapho_dfracturen;Diagnostiek seksueel misbruik bij kinderen|NVK|2016|diagnostiek_seksueel_misbruik_bij_kinderen;Distale radiusfracturen|NVvH|2021|distale_radiusfracturen;Eerste opvang brandwondenpatienten, acute fase|NBS|2015|eerste_opvang_van_brandwondpati_nten_in_de_acute_fase;Epilepsie|NVN|2016|epilepsie;Fracturen bij kinderen|NVvH|2019|fracturen_bij_kinderen;Acute psychiatrie (generieke module)|GGZ Nederland|2017|acute_psychiatrie;Suicidaal gedrag (generieke module)|GGZ Nederland|2017|su_cidaliteit;Ziekenhuispsychiatrie (generieke module)|GGZ Nederland|2017|consultatieve_psychiatrie;Haemoptoe|NVALT|2013|haemoptoe;Handfracturen|NVvH|2019|handfracturen;Herseninfarct en hersenbloeding|NVvN|2019|herseninfarct_en_hersenbloeding;High flow bij kinderen|NvVk|2020|high_flow_bij_kinderen;Huiselijk geweld bij kinderen en volwassenen|NVvP|2009|huiselijk_geweld_bij_kinderen_en_volwassenen;Hypertensief spoedgeval|NIV|2021|hypertensief_spoedgeval;Ingestie corpora aliena bij kinderen|NVK|2019|ingestie_van_corpora_aliena_ca_bij_kinderen;Initiele radiodiagnostiek bij traumapatienten|NVvR|2019|initi_le_radiodiagnostiek_bij_traumapati_nten;Intoxicaties, eerste opvang in het ziekenhuis|NIV|2017|intoxicaties_eerste_opvang_in_het_ziekenhuis;Invaginatie op kinderleeftijd|NVvR|2017|invaginaties_op_kinderleeftijd;Koorts bij kinderen op de SEH|NVK|2024|koorts_bij_kinderen_op_de_spoedeisende_hulp;Licht traumatisch hoofdhersenletsel, acute fase|NVN|2025|licht_traumatisch_hoofd_hersenletsel_lth;Longaanval astma|NVALT|2024|longaanval_astma_2024;Luchtwegmanagement buiten de operatiekamer|NVIC|2025|luchtwegmanagement_bij_de_vitaal_bedreigde_pati_nt_buiten_de_operatiekamer;Lymeziekte|NIV|2013|lymeziekte;Nierstenen|NVU|2023|nierstenen;Open onderbeenfractuur|NVvH|2023|open_onderbeenfractuur;Pediatrisch delier|NVVP|2014|pediatrisch_delier_pd_en_emergence_delier_ed;Polyfarmacie bij ouderen|NVKG|2017|polyfarmacie_bij_ouderen;Preventie van valincidenten bij ouderen|NVKG|2017|preventie_van_valincidenten_bij_ouderen;Primaire spontane pneumothorax|NVALT|2022|primaire_spontane_pneumothorax;PSA bij kinderen|NVA|2024|sedatie_analgesie_en_niet-farmacologische_interventies_voor_begeleiding_van_kinderen_bij_medische_procedures;PSA bij volwassenen|NVA|2024|sedatie_en_analgesie_bij_volwassenen;Sepsis|Richtlijnendatabase|2022|sepsis;Sepsis bij kinderen|NVK|2021|sepsis_bij_kinderen;Signalering kindermishandeling|NVK|2016|signalering_kindermishandeling;Thoracale letsels na trauma|NVvH|2025|thoracale_letsels_na_trauma;Traumatisch complexe voetletsels|NVVH|2024|traumatische_complexe_voetletsels;Veilig gebruik van contrastmiddelen|NVvR|2025|veilig_gebruik_van_contrastmiddelen;Vermoeden ouderenmishandeling|NVKG|2019|vermoeden_van_ouderenmishandeling_om;Wondzorg bij acute wonden|Richtlijnendatabase|2013|wondzorg_bij_acute_traumatische_en_chirurgische_wonden;Zorg voor patienten met brandwonden|Brandwondenzorg Nederland|2017|zorg_voor_patienten_met_brandwonden'.split(';').map(function(l){var p=l.split('|');return {t:p[0],s:p[1],y:p[2],u:p[3]}});
+function gh(g){return g.u.indexOf('N:')===0?NV+g.u.slice(2):RD+g.u}
+function glinks(a){if(!GL)return '';var h=(a||[]).map(function(k){var g=GL.filter(function(x){return x.u===k})[0];return g?'<a href="'+esc(gh(g))+'" target="_blank" rel="noopener">'+esc(g.t)+(g.y?' ('+g.y+')':'')+'</a>':''}).filter(Boolean);return h.length?'<p class="src">Dutch guidelines: '+h.join(' · ')+'</p>':''}
+function gdraw(){var q=$('g_q').value.trim().toLowerCase();$('g_list').innerHTML=GL.filter(function(g){return !q||(g.t+' '+g.s+' '+g.y).toLowerCase().indexOf(q)>-1}).map(function(g){return '<div class="gi"><a href="'+esc(gh(g))+'" target="_blank" rel="noopener">'+esc(g.t)+'</a><span>'+esc(g.s)+(g.y?' · '+g.y:'')+'</span></div>'}).join('')||'<p class="hint">No guideline matches.</p>'}
+$('gl').onclick=function(){$('g_q').value='';gdraw();$('gd').showModal()};
+$('g_q').oninput=gdraw;
+$('g_close').onclick=function(){$('gd').close()};
 render();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
 </script>

@@ -9,7 +9,7 @@ SEH quick reference: offline install (about 10 minutes, one time)
    Laptop Chrome or Edge: install icon in the address bar.
 6. After that it opens with no signal.
 
-Updating: change index.html, edit sw.js and raise the version (seh-v1 to seh-v2), upload again. Open the app twice online to pick it up.
+Updating: change index.html, edit sw.js and raise the version (for example seh-v2 to seh-v3), upload again. Open the app twice online to pick it up.
 
 Your cases and notes live only on each device. Use "Backup and restore" at the bottom of the app to copy them between phone and laptop.
 The repository is public: it holds only the app, never your notes. Do not put patient data in the app.
