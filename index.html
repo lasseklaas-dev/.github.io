@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEH quick reference</title>
+<meta name="claude:search" content="A searchable personal cheat sheet for emergency department doctors in the Netherlands. Six presentations (chest pain, syncope, abdominal pain, head trauma, sepsis, dyspnoea) with red flags, work-up, management and disposition, plus a private notes box on each card. Works like a pocket clinical reference or ER handbook.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#F2F5F6;--surface:#FFFFFF;--ink:#14202B;--muted:#5B6B76;--line:#D5DEE2;
+  --teal:#0B6B70;--teal-soft:#DDF0F1;--red:#B3261E;--red-soft:#FBE9E7;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1519;--surface:#162026;--ink:#E6EDF0;--muted:#93A3AD;--line:#2A3942;
+  --teal:#5CC4C9;--teal-soft:#16363A;--red:#FF8A80;--red-soft:#3A1F1D;}}
+:root[data-theme="dark"]{
+  --bg:#0E1519;--surface:#162026;--ink:#E6EDF0;--muted:#93A3AD;--line:#2A3942;
+  --teal:#5CC4C9;--teal-soft:#16363A;--red:#FF8A80;--red-soft:#3A1F1D;}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.15rem;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.search{width:100%;font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.search:focus,button:focus-visible,summary:focus-visible,textarea:focus{outline:2px solid var(--teal);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;font:inherit;font-size:.88rem;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#08181A}}
+main{padding:14px 16px 40px}
+.meta{font-size:.85rem;color:var(--muted);margin:0 0 12px}
+details.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:block}
+summary::-webkit-details-marker{display:none}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.title{font-size:1.1rem;font-weight:700}
+.nl{font-size:.85rem;color:var(--muted)}
+.one{margin:4px 0 0;font-size:.92rem;color:var(--red)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.sec{margin-top:14px}
+.sec h3{margin:0 0 4px;font-size:.95rem;color:var(--teal)}
+.sec ul{margin:0;padding-left:20px}
+.sec li{margin:2px 0}
+.flags{background:var(--red-soft);border-left:4px solid var(--red);border-radius:6px;padding:10px 12px}
+.flags h3{color:var(--red)}
+.src{font-size:.85rem;color:var(--muted)}
+textarea{width:100%;min-height:76px;font:inherit;font-size:.95rem;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.empty{padding:24px 0;color:var(--muted)}
+footer{padding:0 16px 32px;font-size:.85rem;color:var(--muted)}
+footer a{color:var(--teal)}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.bar h1{flex:1;margin:0}
+.btn{font:inherit;font-size:.9rem;padding:7px 12px;border-radius:8px;border:1.5px solid var(--teal);background:var(--teal);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.warn{background:transparent;border-color:var(--red);color:var(--red)}
+dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:16px;overflow:auto;font-size:1rem}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 4px}
+dialog input,dialog textarea{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog textarea{min-height:84px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hint{font-size:.82rem;color:var(--muted);font-weight:400}
+.saved{font-size:.8rem;color:var(--muted);margin-left:8px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B6B70">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="bar"><h1>SEH quick reference</h1><button class="btn" id="add" type="button">+ New case</button></div>
+  <input id="q" class="search" type="search" placeholder="Search a symptom, test or drug class" aria-label="Search" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div></header>
+<main><div class="wrap">
+  <p class="meta" id="meta"></p>
+  <div id="list"></div>
+</div></main>
+<footer><div class="wrap">
+  <p>Personal memory aid, not a protocol. Doses are left out on purpose: use your hospital protocol, the <a href="https://www.farmacotherapeutischkompas.nl" target="_blank" rel="noopener">Farmacotherapeutisch Kompas</a> and <a href="https://swab.nl" target="_blank" rel="noopener">SWAB</a> for antibiotics. Guidelines: <a href="https://richtlijnendatabase.nl" target="_blank" rel="noopener">Richtlijnendatabase</a>, <a href="https://www.nhg.org" target="_blank" rel="noopener">NHG</a>.</p>
+  <p>First draft: review every card against current local guidance before relying on it. Your notes and cases stay in this browser only. Never enter patient-identifiable data.</p>
+  <p><button class="btn ghost" id="bk" type="button">Backup and restore</button></p>
+<dialog id="ed"><h2 id="edh" style="margin:0;font-size:1.1rem">New case</h2>
+<label>Title</label><input id="f_t" placeholder="e.g. Stroke">
+<label>Dutch name <span class="hint">optional</span></label><input id="f_nl">
+<label>Category</label><input id="f_cat" list="catopts" placeholder="Pick one or type a new one"><datalist id="catopts"></datalist>
+<label>One-line summary <span class="hint">optional</span></label><input id="f_one">
+<label>Can’t miss <span class="hint">one item per line</span></label><textarea id="f_flags"></textarea>
+<label>Work-up <span class="hint">one item per line</span></label><textarea id="f_work"></textarea>
+<label>Management <span class="hint">one item per line</span></label><textarea id="f_mgmt"></textarea>
+<label>Disposition <span class="hint">one item per line</span></label><textarea id="f_disp"></textarea>
+<label>Check against</label><input id="f_src" placeholder="Guideline or protocol name">
+<p class="hint" id="f_msg"></p>
+<div class="row"><button class="btn" id="f_save" type="button">Save</button><button class="btn ghost" id="f_cancel" type="button">Cancel</button><button class="btn warn" id="f_del" type="button">Delete</button></div></dialog>
+<dialog id="bd"><h2 style="margin:0;font-size:1.1rem">Backup and restore</h2>
+<p class="hint">Copy this text and keep it somewhere safe, such as a message to yourself. To restore or move to another device, paste a backup here and press Restore. Restoring replaces the matching items on this device.</p>
+<textarea id="b_txt" style="min-height:160px"></textarea>
+<p class="hint" id="b_msg"></p>
+<div class="row"><button class="btn" id="b_copy" type="button">Copy</button><button class="btn warn" id="b_res" type="button">Restore from text</button><button class="btn ghost" id="b_close" type="button">Close</button></div></dialog>
+</div></footer>
+<script>
+var CASES=[
+{id:"chest",t:"Chest pain",nl:"Thoracale pijn",cat:"Cardio",
+ one:"Rule out ACS, dissection, PE, tension pneumothorax.",
+ flags:["ACS, including occlusion MI without classic ST elevation (posterior, de Winter, Wellens)","Aortic dissection: tearing pain, pulse or BP difference between arms, mediastinal widening","Pulmonary embolism","Tension pneumothorax (clinical diagnosis, do not wait for X-ray)","Oesophageal rupture, pericardial tamponade"],
+ work:["ECG within 10 minutes, repeat if pain persists or changes","hs-troponin with serial sampling per your local 0/1h or 0/2h pathway","HEART score for undifferentiated pain","Wells or YEARS plus D-dimer if PE is plausible","BP in both arms, bedside echo (effusion, RV, aortic root), chest X-ray"],
+ mgmt:["Monitor, IV access, early analgesia per protocol","STEMI or ongoing high-risk ischaemia: cardiology and PCI pathway per local protocol","Oxygen only if SpO2 is low","If dissection is suspected, avoid anticoagulation until excluded and call cardiothoracic or vascular early"],
+ disp:["Low HEART score with negative serial hs-troponin: discharge with clear return advice","Intermediate or high risk, or dynamic ECG: admit, cardiology"],
+ src:"ESC chest pain and NSTE-ACS guidance, local chest pain protocol"},
+{id:"syncope",t:"Syncope",nl:"Collaps / syncope",cat:"Cardio",
+ one:"Separate benign reflex syncope from arrhythmic or structural causes.",
+ flags:["Exertional syncope, or syncope while supine","Little or no prodrome, palpitations first, family history of sudden death","Abnormal ECG: high-grade AV block, Brugada, long QT, pre-excitation, ischaemia, bifascicular block","Known structural heart disease or heart failure, severe aortic stenosis","Mimics: GI bleed or severe anaemia, PE, SAH, ruptured AAA, ectopic pregnancy"],
+ work:["Detailed history and witness account, medication list","ECG, glucose, Hb, pregnancy test where relevant","Lying and standing BP at 1 and 3 minutes","Troponin if cardiac cause suspected, bedside echo if murmur or HF","Risk tool such as the Canadian Syncope Risk Score alongside clinical judgement"],
+ mgmt:["Treat the cause: fluids and medication review for orthostatic, rhythm monitoring for suspected arrhythmia","Avoid broad testing when the history is clearly reflex or orthostatic"],
+ disp:["High risk or unexplained with red flags: admit with telemetry, cardiology","Low-risk reflex or orthostatic: discharge with advice","Driving: check current CBR rules (Regeling eisen geschiktheid) before advising"],
+ src:"ESC syncope guideline, NVVC, local syncope pathway"},
+{id:"abdo",t:"Abdominal pain",nl:"Acute buikpijn",cat:"Abdomen",
+ one:"Always consider AAA, ischaemia, ectopic pregnancy, torsion.",
+ flags:["Peritonitis, rigid abdomen, haemodynamic instability","Ruptured or leaking AAA: age over 50, back or flank pain, hypotension","Mesenteric ischaemia: pain out of proportion, atrial fibrillation","Ectopic pregnancy: pregnancy test in every woman of childbearing age","Testicular torsion in any male with lower abdominal pain","Mimics: inferior MI, DKA, pneumonia, sepsis"],
+ work:["Vitals, full abdominal exam, hernial orifices and genitalia","Urine dip, pregnancy test, CRP, leukocytes, lipase, liver tests, creatinine, lactate","POCUS: aorta, free fluid, gallbladder, hydronephrosis","Imaging by suspicion: CT abdomen for adults, ultrasound first in children and young women","Remember atypical presentation in elderly and immunosuppressed patients"],
+ mgmt:["Analgesia early, it does not mask the diagnosis","Fluids, antiemetics, nil by mouth if surgery is possible","Early surgical or gynaecology consult","Antibiotics per local protocol and SWAB if sepsis or perforation"],
+ disp:["Discharge only with a clear diagnosis or reliable review plus safety-netting","Low threshold to admit elderly, anticoagulated and immunosuppressed patients"],
+ src:"Local abdominal pain protocol, NVvH guidance, SWAB"},
+{id:"head",t:"Head trauma",nl:"Licht traumatisch hoofd-/hersenletsel",cat:"Trauma",
+ one:"Who needs a CT, who is on anticoagulants, and who is deteriorating.",
+ flags:["GCS below 15 at 2 hours, falling GCS, focal deficit, seizure","Suspected open or depressed skull fracture, signs of skull base fracture","Repeated vomiting","Anticoagulants or antiplatelets, coagulopathy","Age 65 or over, dangerous mechanism, intoxication limiting assessment","Children: suspected non-accidental injury"],
+ work:["ABCDE, GCS, pupils, glucose, look for other injuries","Cervical spine: apply Canadian C-spine rule or NEXUS","CT head by the Canadian CT Head Rule or the Dutch guideline; it does not cover anticoagulated patients, so use your local protocol","Children: PECARN or local paediatric rule"],
+ mgmt:["Treat other injuries first, protect the c-spine when indicated","CT bleed: neurosurgery contact and reversal of anticoagulation per protocol","Analgesia, avoid sedatives that cloud neuro assessment"],
+ disp:["Normal CT and normal neurology: discharge with head injury advice and a responsible adult","Anticoagulated patients: follow local observation or repeat CT policy","Any bleed, persistent symptoms or no safe home: admit"],
+ src:"Richtlijn Licht traumatisch hoofd-/hersenletsel, local protocol"},
+{id:"sepsis",t:"Sepsis",nl:"Sepsis",cat:"Infection",
+ one:"Recognise early, cultures, antibiotics, find and control the source.",
+ flags:["Hypotension, altered mental state, RR 22 or higher","Raised lactate, mottled skin, low urine output","Immunosuppression, neutropenia, asplenia","Source needing urgent control: necrotising infection, obstructed infected urinary tract, abscess, cholangitis, meningitis","Cold, clammy and shocked with a warm start is still sepsis"],
+ work:["Screen with NEWS2 or your local tool, qSOFA alone is not sensitive enough","Lactate, blood cultures before antibiotics (do not delay antibiotics for them)","CRP, leukocytes, creatinine, liver tests, coagulation, blood gas","Urine, chest X-ray, and targeted imaging for the suspected source"],
+ mgmt:["Antibiotics within 1 hour if shock or sepsis is likely, within 3 hours if possible sepsis without shock (Surviving Sepsis 2021)","Choice of antibiotic per SWAB and local protocol, adjust for allergy and resistance risk","Crystalloid bolus for hypotension or high lactate, reassess often; noradrenaline first-line vasopressor if fluids fail","Source control as soon as practical"],
+ disp:["Admit. Persistent hypotension or lactate 4 or higher: intensive care consult","Low-risk suspected infection with normal vitals and lactate: individual decision with clear return advice"],
+ src:"Surviving Sepsis Campaign 2021, SWAB, local sepsis protocol"},
+{id:"dyspnea",t:"Dyspnoea",nl:"Dyspnoe",cat:"Resp",
+ one:"Airway first, then find the one cause that kills fastest.",
+ flags:["Silent chest, exhaustion, falling GCS, SpO2 low despite oxygen","Stridor or angio-oedema, anaphylaxis","Tension pneumothorax","Pulmonary embolism, ACS, cardiogenic pulmonary oedema","Tamponade, severe sepsis, DKA (deep Kussmaul breathing)"],
+ work:["ABCDE, SpO2, RR, work of breathing, ECG","POCUS: B-lines, effusion, pneumothorax sliding, RV size, IVC","Blood gas, glucose and ketones, troponin, NT-proBNP, D-dimer when PE is plausible","Chest X-ray, CT angiography if PE or dissection suspected"],
+ mgmt:["Sit up, titrate oxygen to a target of 94 to 98 percent; 88 to 92 percent if hypercapnic COPD risk","Cause-directed: bronchodilators and steroids for asthma or COPD, nitrates and NIV for pulmonary oedema, decompression for tension pneumothorax","NIV for hypercapnic COPD exacerbation, with early ICU talk if it fails","Doses and regimens per local protocol and Kompas"],
+ disp:["Admit if hypoxic, tiring, needing NIV, or an unclear cause","Asthma: discharge only after a sustained good response to treatment, with a clear plan"],
+ src:"NHG asthma and COPD guidance, local dyspnoea and NIV protocols"}
+];
+var CATS=["All","Cardio","Resp","Abdomen","Trauma","Infection"];
+var state={cat:"All",q:""};
+function load(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function sec(h,a,cls){return '<div class="sec '+(cls||"")+'"><h3>'+h+'</h3><ul>'+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></div>"}
+function hay(c){return [c.t,c.nl,c.cat,c.one,c.flags.join(" "),c.work.join(" "),c.mgmt.join(" "),c.disp.join(" "),c.src,load("seh:"+c.id)].join(" ").toLowerCase()}
+function render(){
+  var q=state.q.trim().toLowerCase();
+  var hits=CASES.filter(function(c){return (state.cat==="All"||c.cat===state.cat)&&(!q||hay(c).indexOf(q)>-1)});
+  document.getElementById("meta").textContent=hits.length+" of "+CASES.length+" cases";
+  var l=document.getElementById("list");
+  if(!hits.length){l.innerHTML='<p class="empty">No case matches. Try a shorter word or clear the filter.</p>';return}
+  l.innerHTML=hits.map(function(c){
+    return '<details class="case"'+(q?" open":"")+'><summary><div class="top"><span class="title">'+c.t+'</span><span class="nl">'+c.nl+'</span></div><p class="one">'+c.one+'</p></summary><div class="body">'
+    +sec("Can’t miss",c.flags,"flags")+sec("Work-up",c.work)+sec("Management",c.mgmt)+sec("Disposition",c.disp)
+    +'<p class="src">Check against: '+c.src+'</p>'
+    +'<div class="sec"><h3>My notes</h3><textarea data-id="'+c.id+'" placeholder="Your own pearls, local quirks, who to call">'+load("seh:"+c.id).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</textarea></div></div></details>';
+  }).join("");
+}
+document.getElementById("chips").innerHTML=CATS.map(function(c){return '<button class="chip" type="button" data-cat="'+c+'" aria-pressed="'+(c==="All")+'">'+c+'</button>'}).join("");
+document.getElementById("chips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.cat;
+  document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render();
+});
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;render()});
+document.getElementById("list").addEventListener("input",function(e){if(e.target.matches("textarea"))save("seh:"+e.target.dataset.id,e.target.value)});
+render();
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function save(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function store(){try{return JSON.parse(localStorage.getItem("seh:data")||"{}")}catch(e){return {}}}
+function put(s){return save("seh:data",JSON.stringify(s))}
+function all(){var s=store(),cs=s.cases||{},del=s.deleted||[];
+ var base=CASES.filter(function(c){return del.indexOf(c.id)<0}).map(function(c){return cs[c.id]||c});
+ var extra=Object.keys(cs).filter(function(id){return !CASES.some(function(c){return c.id===id})}).map(function(id){return cs[id]});
+ return base.concat(extra).map(function(c){return {id:c.id,t:c.t||"Untitled",nl:c.nl||"",cat:c.cat||"Other",one:c.one||"",src:c.src||"",flags:c.flags||[],work:c.work||[],mgmt:c.mgmt||[],disp:c.disp||[]}})}
+function sec(h,a,cls){return a.length?'<div class="sec '+(cls||"")+'"><h3>'+h+'</h3><ul>'+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>":""}
+function render(){
+ var A=all(),cl=["All"];A.forEach(function(c){if(cl.indexOf(c.cat)<0)cl.push(c.cat)});
+ if(cl.indexOf(state.cat)<0){state.cat="All";render.sig=null}
+ var sig=cl.join("|");
+ if(render.sig!==sig){render.sig=sig;$("chips").innerHTML=cl.map(function(c){return '<button class="chip" type="button" data-cat="'+esc(c)+'" aria-pressed="'+(c===state.cat)+'">'+esc(c)+'</button>'}).join("")}
+ var q=state.q.trim().toLowerCase();
+ var hits=A.filter(function(c){return (state.cat==="All"||c.cat===state.cat)&&(!q||hay(c).indexOf(q)>-1)});
+ $("meta").textContent=hits.length+" of "+A.length+" cases";
+ $("list").innerHTML=hits.length?hits.map(function(c){
+  return '<details class="case"'+(q?" open":"")+'><summary><div class="top"><span class="title">'+esc(c.t)+'</span><span class="nl">'+esc(c.nl)+'</span></div>'+(c.one?'<p class="one">'+esc(c.one)+'</p>':"")+'</summary><div class="body">'
+  +sec("Can’t miss",c.flags,"flags")+sec("Work-up",c.work)+sec("Management",c.mgmt)+sec("Disposition",c.disp)
+  +(c.src?'<p class="src">Check against: '+esc(c.src)+'</p>':"")
+  +'<div class="sec"><h3>My notes<span class="saved"></span></h3><textarea data-id="'+esc(c.id)+'" placeholder="Your own pearls, local quirks, who to call">'+esc(load("seh:"+c.id))+'</textarea></div>'
+  +'<div class="row"><button class="btn ghost" type="button" data-edit="'+esc(c.id)+'">Edit this case</button></div></div></details>'}).join("")
+ :'<p class="empty">No case matches.'+(q?' <button class="btn" type="button" data-newq="1">Add “'+esc(state.q.trim())+'” as a new case</button>':"")+'</p>';
+}
+var cur=null;
+function lines(v){return v.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+function openEd(id){
+ var c=id?all().filter(function(x){return x.id===id})[0]:null;cur=c?c.id:null;
+ $("edh").textContent=c?"Edit case":"New case";$("f_msg").textContent="";
+ var b=$("f_del");b.textContent="Delete";b.dataset.arm="";b.style.display=c?"":"none";
+ ["t","nl","one","src"].forEach(function(k){$("f_"+k).value=c?c[k]:""});
+ $("f_cat").value=c?c.cat:(state.cat==="All"?"":state.cat);
+ ["flags","work","mgmt","disp"].forEach(function(k){$("f_"+k).value=c?c[k].join("\n"):""});
+ var cl=[];all().forEach(function(x){if(cl.indexOf(x.cat)<0)cl.push(x.cat)});
+ $("catopts").innerHTML=cl.map(function(x){return '<option value="'+esc(x)+'">'}).join("");
+ $("ed").showModal();
+}
+$("add").onclick=function(){openEd(null)};
+$("f_cancel").onclick=function(){$("ed").close()};
+$("f_save").onclick=function(){
+ var t=$("f_t").value.trim();if(!t){$("f_msg").textContent="Add a title first.";$("f_t").focus();return}
+ var s=store();s.cases=s.cases||{};var id=cur||"u"+Date.now().toString(36);
+ s.cases[id]={id:id,t:t,nl:$("f_nl").value.trim(),cat:$("f_cat").value.trim()||"Other",one:$("f_one").value.trim(),src:$("f_src").value.trim(),flags:lines($("f_flags").value),work:lines($("f_work").value),mgmt:lines($("f_mgmt").value),disp:lines($("f_disp").value)};
+ if(!put(s)){$("f_msg").textContent="Could not save: this browser is blocking storage.";return}
+ $("ed").close();render();
+};
+$("f_del").onclick=function(){
+ var b=$("f_del");if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to delete";return}
+ var s=store();s.cases=s.cases||{};delete s.cases[cur];
+ if(CASES.some(function(c){return c.id===cur}))s.deleted=(s.deleted||[]).concat(cur);
+ put(s);try{localStorage.removeItem("seh:"+cur)}catch(e){}
+ $("ed").close();render();
+};
+$("list").addEventListener("click",function(e){
+ var b=e.target.closest("[data-edit]");if(b){openEd(b.dataset.edit);return}
+ if(e.target.closest("[data-newq]")){var q=state.q.trim();openEd(null);$("f_t").value=q}
+});
+$("list").addEventListener("input",function(e){
+ if(!e.target.matches("textarea"))return;
+ var s=e.target.parentNode.querySelector(".saved");
+ if(s)s.textContent=load("seh:"+e.target.dataset.id)===e.target.value?"Saved":"Not saved: browser storage blocked";
+});
+function dump(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("seh:")===0)o[k]=localStorage.getItem(k)}}catch(e){}return JSON.stringify(o)}
+$("bk").onclick=function(){$("b_txt").value=dump();$("b_msg").textContent="";$("bd").showModal()};
+$("b_close").onclick=function(){$("bd").close()};
+$("b_copy").onclick=function(){var t=$("b_txt");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$("b_msg").textContent=ok?"Copied.":"Press and hold the text, then choose Copy."};
+$("b_res").onclick=function(){
+ try{var o=JSON.parse($("b_txt").value),n=0;
+  Object.keys(o).forEach(function(k){if(k.indexOf("seh:")===0&&typeof o[k]==="string"&&save(k,o[k]))n++});
+  $("b_msg").textContent="Restored "+n+" items.";render.sig=null;render();
+ }catch(e){$("b_msg").textContent="That text is not a valid backup."}
+};
+render();
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
+</script>
+</body>
+</html>
