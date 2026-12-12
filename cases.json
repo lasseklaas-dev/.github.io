@@ -1,1 +1,562 @@
-[]
+[
+ {
+  "title": "Acute pijn op de borst",
+  "dutch": "Thoracale pijn",
+  "category": "Cardio",
+  "summary": "Sluit eerst levensbedreigende cardiovasculaire en pulmonale oorzaken uit.",
+  "cant_miss": [
+   "Acuut coronair syndroom",
+   "Aortadissectie",
+   "Longembolie",
+   "Spanningspneumothorax",
+   "Harttamponnade",
+   "Oesofagusperforatie"
+  ],
+  "workup": [
+   "ABCDE en vitale parameters",
+   "12-kanaals ECG direct",
+   "Seriële hoogsensitieve troponines volgens lokaal algoritme",
+   "Gerichte anamnese en lichamelijk onderzoek",
+   "X-thorax op indicatie",
+   "CT-angiografie bij verdenking aortadissectie",
+   "Longembolie diagnostiek volgens klinische waarschijnlijkheid"
+  ],
+  "management": [
+   "Continue monitoring bij instabiliteit",
+   "Zuurstof bij hypoxemie",
+   "Acuut coronair syndroom behandelen volgens protocol",
+   "Direct cardiologie bij STEMI",
+   "Spoedconsult bij verdenking aortadissectie"
+  ],
+  "disposition": [
+   "Opname bij ACS of instabiliteit",
+   "Bewaakte opvang bij hoog risico",
+   "Ontslag alleen na veilige risicostratificatie"
+  ],
+  "check_against": "NHG-Standaard Acuut coronair syndroom; Richtlijnendatabase Hypertensief spoedgeval; NVSHA-richtlijnen."
+ },
+ {
+  "title": "Acute dyspneu",
+  "dutch": "Acute kortademigheid",
+  "category": "Resp",
+  "summary": "Differentieer respiratoire insufficiëntie van cardiale en metabole oorzaken.",
+  "cant_miss": [
+   "Longembolie",
+   "Acuut longoedeem",
+   "Spanningspneumothorax",
+   "Ernstige astma-exacerbatie",
+   "Ernstige COPD-exacerbatie",
+   "Anafylaxie"
+  ],
+  "workup": [
+   "ABCDE en ademarbeid",
+   "Saturatie en ademfrequentie",
+   "Bloedgas bij respiratoire insufficiëntie",
+   "ECG",
+   "X-thorax",
+   "POCUS hart en longen indien beschikbaar",
+   "Gerichte laboratoriumdiagnostiek"
+  ],
+  "management": [
+   "Zuurstof getitreerd naar streefsaturatie",
+   "Vroege beoordeling noodzaak NIV",
+   "Luchtwegmanagement bij uitputting",
+   "Behandel onderliggende oorzaak",
+   "Herbeoordeel ademarbeid en gaswisseling"
+  ],
+  "disposition": [
+   "IC bij dreigend respiratoir falen",
+   "Opname bij persisterende zuurstofbehoefte",
+   "Ontslag bij stabiele ademhaling en veilige follow-up"
+  ],
+  "check_against": "NHG-Standaarden COPD, Astma en Hartfalen; Richtlijnendatabase Acute Respiratory Distress Syndrome; NVSHA-richtlijnen."
+ },
+ {
+  "title": "Syncope",
+  "dutch": "Wegraking",
+  "category": "Cardio",
+  "summary": "Onderscheid reflexsyncope van cardiale en andere gevaarlijke oorzaken.",
+  "cant_miss": [
+   "Maligne ritmestoornis",
+   "Structurele hartziekte",
+   "Longembolie",
+   "Aortadissectie",
+   "Ernstige bloeding",
+   "Inspanningsgebonden syncope"
+  ],
+  "workup": [
+   "ABCDE",
+   "Anamnese inclusief getuigenverklaring",
+   "12-kanaals ECG",
+   "Orthostatische bloeddrukmeting indien veilig",
+   "Cardiale voorgeschiedenis en familieanamnese",
+   "Gericht aanvullend onderzoek"
+  ],
+  "management": [
+   "Monitor bij cardiale verdenking",
+   "Behandel aangetoonde oorzaak",
+   "Corrigeer relevante dehydratie",
+   "Beoordeel medicatie als mogelijke oorzaak"
+  ],
+  "disposition": [
+   "Opname bij hoogrisicokenmerken",
+   "Cardiologische beoordeling bij verdenking cardiale syncope",
+   "Ontslag bij laag risico en duidelijke follow-up"
+  ],
+  "check_against": "NVSHA Clinical Policy Syncope; NHG-Standaard Atriumfibrilleren."
+ },
+ {
+  "title": "Palpitaties en tachycardie",
+  "dutch": "Hartkloppingen",
+  "category": "Cardio",
+  "summary": "Bepaal ritme, hemodynamische stabiliteit en onderliggende oorzaak.",
+  "cant_miss": [
+   "Ventriculaire tachycardie",
+   "Instabiele supraventriculaire tachycardie",
+   "Atriumfibrilleren met pre-excitatie",
+   "Acuut coronair syndroom",
+   "Elektrolytstoornissen"
+  ],
+  "workup": [
+   "ABCDE",
+   "12-kanaals ECG tijdens klachten",
+   "Bloeddruk en perfusie",
+   "Kalium en magnesium op indicatie",
+   "TSH bij passende verdenking",
+   "Onderzoek uitlokkende factoren"
+  ],
+  "management": [
+   "Gesynchroniseerde cardioversie bij instabiele tachyaritmie",
+   "Ritmegerichte behandeling bij stabiliteit",
+   "Corrigeer reversibele oorzaken",
+   "Beoordeel indicatie antistolling bij atriumfibrilleren"
+  ],
+  "disposition": [
+   "Bewaakte opname bij instabiliteit",
+   "Cardiologische beoordeling bij complexe ritmestoornis",
+   "Poliklinische follow-up bij geselecteerde stabiele patiënten"
+  ],
+  "check_against": "NHG-Standaard Atriumfibrilleren; Richtlijnendatabase Atriumfibrilleren; NVSHA-richtlijnen."
+ },
+ {
+  "title": "Acuut hartfalen",
+  "dutch": "Acuut gedecompenseerd hartfalen",
+  "category": "Cardio",
+  "summary": "Herken pulmonale congestie, hypoperfusie en uitlokkende factoren.",
+  "cant_miss": [
+   "Cardiogene shock",
+   "Acuut coronair syndroom",
+   "Acuut kleplijden",
+   "Ernstige ritmestoornis",
+   "Respiratoir falen"
+  ],
+  "workup": [
+   "ABCDE en perfusie",
+   "ECG",
+   "X-thorax",
+   "NT-proBNP op indicatie",
+   "Nierfunctie en elektrolyten",
+   "Echocardiografie",
+   "Troponine bij verdenking ischemie"
+  ],
+  "management": [
+   "Rechtop positioneren",
+   "Zuurstof bij hypoxemie",
+   "NIV bij geselecteerd acuut longoedeem",
+   "Lisdiureticum bij overvulling",
+   "Vasodilatatie indien passend bij bloeddruk en kliniek",
+   "Behandel uitlokkende oorzaak"
+  ],
+  "disposition": [
+   "IC bij shock of ernstige respiratoire insufficiëntie",
+   "Opname bij acute decompensatie",
+   "Cardiologische follow-up na stabilisatie"
+  ],
+  "check_against": "NHG-Standaard Hartfalen; Richtlijnendatabase Hypertensief spoedgeval."
+ },
+ {
+  "title": "Verdenking longembolie",
+  "dutch": "Acute longembolie",
+  "category": "Resp",
+  "summary": "Combineer klinische waarschijnlijkheid met diagnostiek en hemodynamische risicostratificatie.",
+  "cant_miss": [
+   "Hoogrisico-longembolie met shock",
+   "Rechterventrikelfalen",
+   "Hypoxemisch respiratoir falen",
+   "Alternatieve levensbedreigende thoracale diagnose"
+  ],
+  "workup": [
+   "ABCDE",
+   "Klinische waarschijnlijkheid bepalen",
+   "D-dimeer bij passende voorafkans",
+   "CT-pulmonalisangiografie op indicatie",
+   "ECG",
+   "Troponine en rechterventrikelbeoordeling voor risicostratificatie"
+  ],
+  "management": [
+   "Anticoagulatie bij bevestigde longembolie",
+   "Zuurstof bij hypoxemie",
+   "Bewaking bij rechterventrikelbelasting",
+   "Overweeg reperfusietherapie bij hemodynamische verslechtering",
+   "Multidisciplinair overleg bij hoog risico"
+  ],
+  "disposition": [
+   "IC bij shock",
+   "Opname bij verhoogd risico",
+   "Ambulante behandeling bij zorgvuldig geselecteerd laag risico"
+  ],
+  "check_against": "Richtlijnendatabase Antitrombotisch beleid, behandeling longembolie; NHG-Standaard Diepveneuze trombose en longembolie."
+ },
+ {
+  "title": "COPD-exacerbatie",
+  "dutch": "Longaanval COPD",
+  "category": "Resp",
+  "summary": "Beoordeel ernst, hypercapnie en noodzaak respiratoire ondersteuning.",
+  "cant_miss": [
+   "Hypercapnisch respiratoir falen",
+   "Pneumonie",
+   "Pneumothorax",
+   "Longembolie",
+   "Acuut hartfalen"
+  ],
+  "workup": [
+   "ABCDE",
+   "Ademarbeid en bewustzijn",
+   "Saturatie",
+   "Bloedgas bij ernstige exacerbatie",
+   "X-thorax op indicatie",
+   "ECG bij cardiale verdenking"
+  ],
+  "management": [
+   "Gecontroleerde zuurstoftherapie",
+   "Streefsaturatie doorgaans 88-92%",
+   "Kortwerkende luchtwegverwijders",
+   "Systemische corticosteroïden op indicatie",
+   "Antibiotica bij passende indicatie",
+   "NIV bij geschikte patiënten met hypercapnische acidose"
+  ],
+  "disposition": [
+   "IC bij falende ventilatoire ondersteuning",
+   "Opname bij respiratoire insufficiëntie",
+   "Ontslag na klinisch herstel en behandelplan"
+  ],
+  "check_against": "NHG-Standaard COPD; NHG Overzicht geneesmiddelen en zuurstof in spoedeisende situaties; NVSHA-richtlijnen."
+ },
+ {
+  "title": "Sepsis",
+  "dutch": "Sepsis en septische shock",
+  "category": "Infection",
+  "summary": "Herken infectiegerelateerde orgaandisfunctie en start tijdkritische behandeling.",
+  "cant_miss": [
+   "Septische shock",
+   "Meningokokkensepsis",
+   "Necrotiserende wekedeleninfectie",
+   "Geïnfecteerde obstructie urinewegen",
+   "Intra-abdominale infectie met broncontrolebehoefte"
+  ],
+  "workup": [
+   "ABCDE",
+   "NEWS of MEWS",
+   "Lactaat en orgaanfuncties",
+   "Bloedkweken indien zonder relevante vertraging",
+   "Urineonderzoek op indicatie",
+   "Gerichte beeldvorming voor infectiebron",
+   "Herhaalde perfusiebeoordeling"
+  ],
+  "management": [
+   "Snelle intraveneuze antibiotica bij sepsis met shock",
+   "Kristalloïden op geleide van perfusie en respons",
+   "Vasopressoren bij persisterende hypotensie",
+   "Tijdige broncontrole",
+   "Herbeoordeling van circulatie en orgaanfunctie"
+  ],
+  "disposition": [
+   "IC bij septische shock",
+   "Opname bij sepsis met orgaandisfunctie",
+   "Overdracht met expliciet monitoringplan"
+  ],
+  "check_against": "Richtlijnendatabase Sepsis; NVSHA Richtlijn Sepsis; SWAB Sepsis."
+ },
+ {
+  "title": "Koorts met veranderd bewustzijn",
+  "dutch": "Koorts en bewustzijnsverandering",
+  "category": "Infection",
+  "summary": "Denk aan CZS-infectie, sepsis en metabole ontregeling.",
+  "cant_miss": [
+   "Bacteriële meningitis",
+   "Virale encefalitis",
+   "Septische shock",
+   "Status epilepticus",
+   "Hypoglykemie",
+   "Intracraniële bloeding"
+  ],
+  "workup": [
+   "ABCDE en glucose",
+   "Neurologisch onderzoek",
+   "Bloedkweken",
+   "Ontstekingsparameters en orgaanfuncties",
+   "Lumbarpunctie indien veilig",
+   "CT-hersenen bij relevante indicatie vóór lumbarpunctie"
+  ],
+  "management": [
+   "Start empirische antimicrobiële behandeling zonder onnodige vertraging",
+   "Overweeg dexamethason bij verdenking bacteriële meningitis",
+   "Aciclovir bij verdenking herpesencefalitis",
+   "Behandel insulten",
+   "Ondersteun vitale functies"
+  ],
+  "disposition": [
+   "IC bij ernstige bewustzijnsdaling",
+   "Opname bij verdenking CZS-infectie",
+   "Neurologische of internistische medebehandeling"
+  ],
+  "check_against": "Richtlijnendatabase Bacteriële meningitis, Bacteriële CZS-infecties en Sepsis; NVSHA-richtlijnen."
+ },
+ {
+  "title": "Acute focale neurologische uitval",
+  "dutch": "Verdenking beroerte",
+  "category": "Neuro",
+  "summary": "Tijdkritische beoordeling van herseninfarct, hersenbloeding en behandelbaarheid.",
+  "cant_miss": [
+   "Grote-vatocclusie",
+   "Intracerebrale bloeding",
+   "Subarachnoïdale bloeding",
+   "Hypoglykemie",
+   "Posterior-circulatie-infarct"
+  ],
+  "workup": [
+   "ABCDE en glucose",
+   "Exact tijdstip laatst klachtenvrij",
+   "Neurologisch onderzoek met NIHSS",
+   "CT-hersenen zonder contrast",
+   "CT-angiografie volgens strokeprotocol",
+   "ECG en relevante laboratoriumdiagnostiek"
+  ],
+  "management": [
+   "Activeer strokeprotocol",
+   "Direct neurologie betrekken",
+   "Beoordeel indicatie intraveneuze trombolyse",
+   "Beoordeel indicatie endovasculaire trombectomie",
+   "Vermijd hypoxemie en hypotensie",
+   "Slikscreening vóór orale intake"
+  ],
+  "disposition": [
+   "Opname stroke-unit",
+   "Overplaatsing naar trombectomiecentrum indien geïndiceerd",
+   "IC bij ernstige neurologische of respiratoire instabiliteit"
+  ],
+  "check_against": "Richtlijnendatabase Herseninfarct en hersenbloeding; NHG-Standaard Beroerte."
+ },
+ {
+  "title": "Acute ernstige hoofdpijn",
+  "dutch": "Plotselinge of hevige hoofdpijn",
+  "category": "Neuro",
+  "summary": "Sluit secundaire levensbedreigende hoofdpijnoorzaken uit.",
+  "cant_miss": [
+   "Subarachnoïdale bloeding",
+   "Meningitis",
+   "Cerebrale veneuze sinustrombose",
+   "Cervicale arteriedissectie",
+   "Intracraniële bloeding",
+   "Hypertensieve encefalopathie"
+  ],
+  "workup": [
+   "ABCDE",
+   "Begin en tijdsbeloop uitvragen",
+   "Neurologisch onderzoek",
+   "Meningeale prikkeling beoordelen",
+   "CT-hersenen bij alarmsymptomen",
+   "Aanvullende vaatbeeldvorming of liquoronderzoek op indicatie"
+  ],
+  "management": [
+   "Analgesie en anti-emeticum",
+   "Behandel geïdentificeerde oorzaak",
+   "Direct specialistisch overleg bij verdenking intracraniële bloeding",
+   "Herhaalde neurologische beoordeling"
+  ],
+  "disposition": [
+   "Opname bij ernstige secundaire oorzaak",
+   "Observatie bij onvoltooide diagnostiek",
+   "Ontslag na voldoende uitsluiting van gevaarlijke oorzaken"
+  ],
+  "check_against": "NHG-Standaard Hoofdpijn; Richtlijnendatabase Herseninfarct en hersenbloeding."
+ },
+ {
+  "title": "Insult en status epilepticus",
+  "dutch": "Epileptisch insult",
+  "category": "Neuro",
+  "summary": "Stop aanhoudende epileptische activiteit en identificeer reversibele oorzaken.",
+  "cant_miss": [
+   "Convulsieve status epilepticus",
+   "Non-convulsieve status epilepticus",
+   "Hypoglykemie",
+   "Intracraniële bloeding",
+   "CZS-infectie",
+   "Intoxicatie"
+  ],
+  "workup": [
+   "ABCDE en glucose",
+   "Duur en kenmerken insult",
+   "Elektrolyten",
+   "Medicatie en intoxicatieanamnese",
+   "CT-hersenen op indicatie",
+   "EEG bij verdenking non-convulsieve status"
+  ],
+  "management": [
+   "Bescherm luchtweg en voorkom letsel",
+   "Benzodiazepine bij aanhoudend insult",
+   "Escalatie anti-epileptica volgens statusprotocol",
+   "Corrigeer metabole oorzaken",
+   "Vroegtijdig neurologie en anesthesie betrekken"
+  ],
+  "disposition": [
+   "IC bij refractaire status",
+   "Opname bij persisterende neurologische afwijkingen",
+   "Neurologische beoordeling bij eerste insult"
+  ],
+  "check_against": "Richtlijnendatabase Epilepsie; NVSHA-richtlijnen."
+ },
+ {
+  "title": "Acute buikpijn",
+  "dutch": "Acute abdominale pijn",
+  "category": "Abdomen",
+  "summary": "Differentieer chirurgische, vasculaire, infectieuze en gynaecologische oorzaken.",
+  "cant_miss": [
+   "Geruptureerd aneurysma aortae abdominalis",
+   "Mesenteriale ischemie",
+   "Perforatie",
+   "Ileus met strangulatie",
+   "Extra-uteriene graviditeit",
+   "Peritonitis"
+  ],
+  "workup": [
+   "ABCDE",
+   "Gerichte buik- en liesinspectie",
+   "Zwangerschapstest indien relevant",
+   "Bloedbeeld, nierfunctie en ontstekingsparameters",
+   "Lactaat bij verdenking ischemie of shock",
+   "Echografie of CT op indicatie",
+   "Urineonderzoek bij passende klachten"
+  ],
+  "management": [
+   "Analgesie",
+   "Vochtresuscitatie bij hypovolemie",
+   "Nuchter houden bij mogelijke operatie",
+   "Antibiotica bij relevante intra-abdominale infectie",
+   "Vroegtijdig chirurgisch overleg"
+  ],
+  "disposition": [
+   "Spoedoperatieve beoordeling bij acute chirurgische pathologie",
+   "Opname bij peritonitis of orgaandisfunctie",
+   "Ontslag bij veilige diagnose en vangnetadvies"
+  ],
+  "check_against": "Richtlijnendatabase Acute buikpijn bij volwassenen; NVSHA-richtlijnen."
+ },
+ {
+  "title": "Bovenste gastro-intestinale bloeding",
+  "dutch": "Hematemesis en melena",
+  "category": "Abdomen",
+  "summary": "Beoordeel hemodynamische ernst, bloedingsrisico en noodzaak endoscopie.",
+  "cant_miss": [
+   "Hemorragische shock",
+   "Varicesbloeding",
+   "Actieve ulcusbloeding",
+   "Aspiratie",
+   "Ernstige stollingsstoornis"
+  ],
+  "workup": [
+   "ABCDE",
+   "Hemodynamische monitoring",
+   "Hb en trombocyten",
+   "Stolling en nierfunctie",
+   "Bloedgroep en kruisbloed",
+   "Risicostratificatie",
+   "Gastroscopie na passende stabilisatie"
+  ],
+  "management": [
+   "Intraveneuze toegang",
+   "Resuscitatie op geleide van perfusie",
+   "Bloedproducten bij passende indicatie",
+   "Beoordeel antistolling en eventuele reversie",
+   "Endoscopische hemostase indien geïndiceerd",
+   "Specifieke behandeling bij verdenking varicesbloeding"
+  ],
+  "disposition": [
+   "IC bij aanhoudende instabiliteit",
+   "Opname bij significante bloeding",
+   "Ambulant beleid uitsluitend bij zeer laag risico"
+  ],
+  "check_against": "Richtlijnendatabase Bloedtransfusiebeleid en antitrombotisch beleid; NHG-Standaard Maagklachten; lokale MDL-bloedingsprotocollen."
+ },
+ {
+  "title": "Acute flankpijn",
+  "dutch": "Flankpijn en nierkoliek",
+  "category": "Abdomen",
+  "summary": "Onderscheid ongecompliceerde urinesteen van infectie, obstructie en vasculaire pathologie.",
+  "cant_miss": [
+   "Geïnfecteerde urinewegobstructie",
+   "Urosepsis",
+   "Aneurysma aortae abdominalis",
+   "Acute nierschade",
+   "Solitaire nier met obstructie"
+  ],
+  "workup": [
+   "ABCDE en temperatuur",
+   "Urinesediment",
+   "Nierfunctie",
+   "Ontstekingsparameters bij infectieverdenking",
+   "Echografie op indicatie",
+   "CT bij diagnostische onzekerheid of complicatieverdenking"
+  ],
+  "management": [
+   "Adequate analgesie",
+   "Anti-emeticum op indicatie",
+   "Antibiotica bij infectie",
+   "Spoedoverleg urologie bij geïnfecteerde obstructie",
+   "Beoordeel noodzaak urinewegdecompressie"
+  ],
+  "disposition": [
+   "Opname bij geïnfecteerde obstructie",
+   "Opname bij onbehandelbare pijn of braken",
+   "Ontslag bij ongecompliceerde steen met follow-up"
+  ],
+  "check_against": "NHG-Standaarden Urinesteenlijden en Urineweginfecties; Richtlijnendatabase Urolithiasis."
+ },
+ {
+  "title": "Hyperglykemische crisis",
+  "dutch": "Diabetische ketoacidose en hyperosmolair syndroom",
+  "category": "Other",
+  "summary": "Herken dehydratie, acidose, hyperosmolariteit en elektrolytstoornissen.",
+  "cant_miss": [
+   "Ernstige hypokaliëmie",
+   "Cerebraal oedeem",
+   "Shock",
+   "Ernstige acidose",
+   "Onderliggende sepsis",
+   "Euglykemische ketoacidose"
+  ],
+  "workup": [
+   "ABCDE",
+   "Glucose",
+   "Bloedgas",
+   "Ketonen",
+   "Natrium en kalium",
+   "Nierfunctie",
+   "Osmolaliteit bij verdenking hyperosmolair syndroom",
+   "Onderzoek uitlokkende oorzaak"
+  ],
+  "management": [
+   "Gecontroleerde intraveneuze vochttherapie",
+   "Insuline volgens lokaal protocol",
+   "Kaliumbeleid op geleide van metingen",
+   "Frequente glucose- en elektrolytcontrole",
+   "Behandel uitlokkende oorzaak"
+  ],
+  "disposition": [
+   "IC bij ernstige ontregeling of shock",
+   "Opname voor gecontroleerde correctie",
+   "Overdracht naar diabetesbehandelteam"
+  ],
+  "check_against": "NHG-Standaard Diabetes mellitus type 2; Richtlijnendatabase diabetesgerelateerde acute complicaties; lokaal DKA/HHS-protocol."
+ }
+]
