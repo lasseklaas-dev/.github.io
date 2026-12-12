@@ -88,8 +88,8 @@ dialog textarea{min-height:84px}
 <footer><div class="wrap">
   <p>Personal memory aid, not a protocol. Doses are left out on purpose: use your hospital protocol, the <a href="https://www.farmacotherapeutischkompas.nl" target="_blank" rel="noopener">Farmacotherapeutisch Kompas</a> and <a href="https://swab.nl" target="_blank" rel="noopener">SWAB</a> for antibiotics. Guidelines: <a href="https://richtlijnendatabase.nl" target="_blank" rel="noopener">Richtlijnendatabase</a>, <a href="https://www.nhg.org" target="_blank" rel="noopener">NHG</a>.</p>
   <p>First draft: review every card against current local guidance before relying on it. Your notes and cases stay in this browser only. Never enter patient-identifiable data.</p>
-  <p><button class="btn ghost" id="bk" type="button">Backup and restore</button></p>
-<dialog id="ed"><h2 id="edh" style="margin:0;font-size:1.1rem">New case</h2>
+  <p><button class="btn ghost" id="bk" type="button">Backup and restore</button> <button class="btn ghost" id="im" type="button">Import cases from AI</button></p>
+<dialog id="ed"><h2 id="edh" style="margin:0;font-size:1.1rem">New case</h2><p style="margin:8px 0 0"><button class="btn ghost" id="f_ai" type="button">Let an AI write it instead</button></p>
 <label>Title</label><input id="f_t" placeholder="e.g. Stroke">
 <label>Dutch name <span class="hint">optional</span></label><input id="f_nl">
 <label>Category</label><input id="f_cat" list="catopts" placeholder="Pick one or type a new one"><datalist id="catopts"></datalist>
@@ -102,11 +102,17 @@ dialog textarea{min-height:84px}
 <p class="hint" id="f_msg"></p>
 <div class="row"><button class="btn" id="f_save" type="button">Save</button><button class="btn ghost" id="f_cancel" type="button">Cancel</button><button class="btn warn" id="f_del" type="button">Delete</button></div></dialog>
 <dialog id="gd"><h2 style="margin:0;font-size:1.1rem">Dutch guidelines</h2><p class="hint">Index taken from the NVSHA guideline page. Links open the front page of each guideline, so check the year and whether a newer version exists.</p><input id="g_q" type="search" placeholder="Filter, e.g. astma, sepsis, kinderen" autocomplete="off"><div id="g_list"></div><div class="row"><button class="btn ghost" id="g_close" type="button">Close</button></div></dialog>
+<dialog id="imd"><h2 style="margin:0;font-size:1.1rem">Import cases from AI</h2>
+<p class="hint">1. Press Copy AI prompt and paste it into any AI chat, then type the presentation at the end, for example “Stroke”. 2. Paste the JSON the AI returns below and press Import. New cases are added next to your existing ones. Always check what the AI wrote against the guideline.</p>
+<div class="row" style="margin-top:8px"><button class="btn ghost" id="i_cp" type="button">Copy AI prompt</button></div>
+<textarea id="i_txt" style="min-height:160px;margin-top:10px" placeholder="Paste the AI’s JSON here"></textarea>
+<p class="hint" id="i_msg"></p>
+<div class="row"><button class="btn" id="i_go" type="button">Import</button><button class="btn ghost" id="i_close" type="button">Close</button></div></dialog>
 <dialog id="bd"><h2 style="margin:0;font-size:1.1rem">Backup and restore</h2>
 <p class="hint">Copy this text and keep it somewhere safe, such as a message to yourself. To restore or move to another device, paste a backup here and press Restore. Restoring replaces the matching items on this device.</p>
 <textarea id="b_txt" style="min-height:160px"></textarea>
 <p class="hint" id="b_msg"></p>
-<div class="row"><button class="btn" id="b_copy" type="button">Copy</button><button class="btn warn" id="b_res" type="button">Restore from text</button><button class="btn ghost" id="b_close" type="button">Close</button></div></dialog>
+<div class="row"><button class="btn" id="b_copy" type="button">Copy</button><button class="btn ghost" id="b_gh" type="button">Cases for GitHub</button><button class="btn warn" id="b_res" type="button">Restore from text</button><button class="btn ghost" id="b_close" type="button">Close</button></div></dialog>
 </div></footer>
 <script>
 var CASES=[
@@ -186,8 +192,8 @@ function save(k,v){try{localStorage.setItem(k,v);return true}catch(e){return fal
 function store(){try{return JSON.parse(localStorage.getItem("seh:data")||"{}")}catch(e){return {}}}
 function put(s){return save("seh:data",JSON.stringify(s))}
 function all(){var s=store(),cs=s.cases||{},del=s.deleted||[];
- var base=CASES.filter(function(c){return del.indexOf(c.id)<0}).map(function(c){return cs[c.id]||c});
- var extra=Object.keys(cs).filter(function(id){return !CASES.some(function(c){return c.id===id})}).map(function(id){return cs[id]});
+ var B=CASES.concat(SH||[]),base=B.filter(function(c){return del.indexOf(c.id)<0}).map(function(c){return cs[c.id]||c});
+ var extra=Object.keys(cs).filter(function(id){return !B.some(function(c){return c.id===id})&&!(SH||[]).some(function(c){return c.t===cs[id].t})}).map(function(id){return cs[id]});
  return base.concat(extra).map(function(c){return {id:c.id,t:c.t||"Untitled",nl:c.nl||"",cat:c.cat||"Other",one:c.one||"",src:c.src||"",flags:c.flags||[],work:c.work||[],mgmt:c.mgmt||[],disp:c.disp||[],links:c.links||[]}})}
 function sec(h,a,cls){return a.length?'<div class="sec '+(cls||"")+'"><h3>'+h+'</h3><ul>'+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>":""}
 function render(){
@@ -210,7 +216,7 @@ var cur=null;
 function lines(v){return v.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
 function openEd(id){
  var c=id?all().filter(function(x){return x.id===id})[0]:null;cur=c?c.id:null;
- $("edh").textContent=c?"Edit case":"New case";$("f_msg").textContent="";
+ $("edh").textContent=c?"Edit case":"New case";$("f_ai").style.display=c?"none":"";$("f_msg").textContent="";
  var b=$("f_del");b.textContent="Delete";b.dataset.arm="";b.style.display=c?"":"none";
  ["t","nl","one","src"].forEach(function(k){$("f_"+k).value=c?c[k]:""});
  $("f_cat").value=c?c.cat:(state.cat==="All"?"":state.cat);
@@ -231,7 +237,7 @@ $("f_save").onclick=function(){
 $("f_del").onclick=function(){
  var b=$("f_del");if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to delete";return}
  var s=store();s.cases=s.cases||{};delete s.cases[cur];
- if(CASES.some(function(c){return c.id===cur}))s.deleted=(s.deleted||[]).concat(cur);
+ if(CASES.concat(SH||[]).some(function(c){return c.id===cur}))s.deleted=(s.deleted||[]).concat(cur);
  put(s);try{localStorage.removeItem("seh:"+cur)}catch(e){}
  $("ed").close();render();
 };
@@ -263,6 +269,36 @@ function gdraw(){var q=$('g_q').value.trim().toLowerCase();$('g_list').innerHTML
 $('gl').onclick=function(){$('g_q').value='';gdraw();$('gd').showModal()};
 $('g_q').oninput=gdraw;
 $('g_close').onclick=function(){$('gd').close()};
+var SH=[];
+var AI_PROMPT='You are helping an emergency physician in the Netherlands (SEH-arts) build a quick-reference card. Write ONE card for the presentation named at the end. Reply with ONLY valid JSON, no explanation and no code fences, in exactly this format:\n{"title":"","dutch":"","category":"","summary":"","cant_miss":[""],"workup":[""],"management":[""],"disposition":[""],"check_against":""}\nRules: short strings, one idea each; category is one of Cardio, Resp, Abdomen, Trauma, Infection, Neuro, Other; no drug doses; no patient data; base it on current Dutch guidelines (Richtlijnendatabase, NHG, NVSHA) and name them in check_against; leave out any fact you are unsure of. For several cards, return a JSON array of these objects.\nPresentation: ';
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function conv(a,pre){
+ if(a&&!Array.isArray(a))a=[a];
+ return (Array.isArray(a)?a:[]).filter(function(o){return o&&(o.title||o.t)}).map(function(o,i){
+  function L(x){return Array.isArray(x)?x.map(String):(typeof x==='string'?lines(x):[])}
+  var t=String(o.title||o.t).trim();
+  return {id:pre==='s-'?'s-'+slug(t):'u'+Date.now().toString(36)+i,t:t,nl:o.dutch||o.nl||'',cat:o.category||o.cat||'Other',one:o.summary||o.one||'',flags:L(o.cant_miss||o.flags),work:L(o.workup||o.work),mgmt:L(o.management||o.mgmt),disp:L(o.disposition||o.disp),src:o.check_against||o.src||'',links:[]}})}
+function openIm(){$('i_msg').textContent='';$('imd').showModal()}
+$('im').onclick=openIm;
+$('f_ai').onclick=function(){$('ed').close();openIm()};
+$('i_close').onclick=function(){$('imd').close()};
+$('i_cp').onclick=function(){var t=$('i_txt'),old=t.value;t.value=AI_PROMPT;t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.value=ok?old:AI_PROMPT;$('i_msg').textContent=ok?'Prompt copied. Paste it into your AI chat.':'Copy the prompt shown in the box, use it in your AI chat, then paste the answer here instead.'};
+$('i_go').onclick=function(){
+ var tx=$('i_txt').value.trim().replace(/^```(json)?/i,'').replace(/```$/,'').trim();
+ try{var a=conv(JSON.parse(tx),'u');
+  if(!a.length){$('i_msg').textContent='No cases found. Each case needs a title.';return}
+  var s=store();s.cases=s.cases||{};a.forEach(function(c){s.cases[c.id]=c});
+  if(!put(s)){$('i_msg').textContent='Could not save: this browser is blocking storage.';return}
+  $('i_txt').value='';$('i_msg').textContent='Added: '+a.map(function(c){return c.t}).join(', ');render();
+ }catch(e){$('i_msg').textContent='That is not valid JSON. Ask the AI to return only the JSON.'}
+};
+$('b_gh').onclick=function(){
+ var ids=CASES.map(function(c){return c.id});
+ var out=all().filter(function(c){return ids.indexOf(c.id)<0}).map(function(c){return {title:c.t,dutch:c.nl,category:c.cat,summary:c.one,cant_miss:c.flags,workup:c.work,management:c.mgmt,disposition:c.disp,check_against:c.src}});
+ $('b_txt').value=JSON.stringify(out,null,1);
+ $('b_msg').textContent=out.length+' cases. Copy this text and paste it over the whole content of cases.json on GitHub.';
+};
+try{fetch('cases.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(a){SH=conv(a,'s-');render()}).catch(function(){})}catch(e){}
 render();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
 </script>
